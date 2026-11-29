@@ -54,10 +54,33 @@ pub fn show_main(app: &AppHandle) {
     });
     match window {
         Ok(window) => {
+            #[cfg(windows)]
+            disable_edge_autofill(&window);
             let _ = window.set_focus();
         }
         Err(e) => tracing::error!("impossible d'ouvrir la fenêtre : {e}"),
     }
+}
+
+/// Désactive la liste « Informations enregistrées » de Microsoft Edge (dessinée
+/// par Windows, impossible à mettre aux couleurs du launcher) et
+/// l'enregistrement des mots de passe par Edge. Le launcher propose ses
+/// propres suggestions d'adresses (commande `login_emails`).
+#[cfg(windows)]
+fn disable_edge_autofill(window: &tauri::WebviewWindow) {
+    let _ = window.with_webview(|webview| {
+        use webview2_com::Microsoft::Web::WebView2::Win32::ICoreWebView2Settings4;
+        use windows_core::Interface;
+        // SAFETY: appels COM sur le WebView2 de cette fenêtre, depuis son fil.
+        unsafe {
+            let Ok(core) = webview.controller().CoreWebView2() else { return };
+            let Ok(settings) = core.Settings() else { return };
+            if let Ok(settings) = settings.cast::<ICoreWebView2Settings4>() {
+                let _ = settings.SetIsGeneralAutofillEnabled(false);
+                let _ = settings.SetIsPasswordAutosaveEnabled(false);
+            }
+        }
+    });
 }
 
 /// Ferme la fenêtre principale pour libérer la mémoire pendant le jeu.

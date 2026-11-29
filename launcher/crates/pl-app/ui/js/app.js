@@ -223,6 +223,84 @@ async function afterLogin(view, message) {
     showPanel('home');
 }
 
+// ---------- Adresses proposées à la connexion ----------
+// Remplace la liste de Microsoft Edge (désactivée). Seules les adresses qui
+// ont déjà réussi une connexion sont proposées ; jamais de mot de passe.
+
+const suggest = { emails: [], index: -1 };
+
+function hideEmailSuggestions() {
+    $('email-suggestions').classList.add('hidden');
+    suggest.index = -1;
+}
+
+function pickEmail(email) {
+    $('az-email').value = email;
+    hideEmailSuggestions();
+    $('az-password').focus();
+}
+
+function showEmailSuggestions() {
+    const typed = $('az-email').value.trim().toLowerCase();
+    const matches = suggest.emails.filter((e) => e.toLowerCase().startsWith(typed) && e.toLowerCase() !== typed);
+    const box = $('email-suggestions');
+    if (!matches.length) return hideEmailSuggestions();
+    box.replaceChildren(
+        el('div', 'email-suggestions-title', 'Adresses déjà utilisées'),
+        ...matches.map((email, i) => {
+            const row = el('div', `email-suggestion${i === suggest.index ? ' active' : ''}`);
+            row.dataset.email = email;
+            row.append(el('span', 'email-suggestion-text', email));
+            const forget = el('span', 'email-suggestion-forget');
+            forget.title = 'Retirer de la liste';
+            row.append(forget);
+            // mousedown : avant que le champ perde le focus (et ferme la liste).
+            forget.addEventListener('mousedown', async (event) => {
+                event.preventDefault();
+                event.stopPropagation();
+                suggest.emails = await invoke('forget_login_email', { email }).catch(() => suggest.emails);
+                showEmailSuggestions();
+            });
+            row.addEventListener('mousedown', (event) => {
+                event.preventDefault();
+                pickEmail(email);
+            });
+            return row;
+        }),
+    );
+    box.classList.remove('hidden');
+}
+
+async function loadEmailSuggestions() {
+    suggest.emails = await invoke('login_emails').catch(() => []);
+}
+
+function bindEmailSuggestions() {
+    const input = $('az-email');
+    input.addEventListener('focus', showEmailSuggestions);
+    input.addEventListener('input', () => {
+        suggest.index = -1;
+        showEmailSuggestions();
+    });
+    input.addEventListener('blur', hideEmailSuggestions);
+    input.addEventListener('keydown', (event) => {
+        const rows = [...$('email-suggestions').querySelectorAll('.email-suggestion')];
+        if (!rows.length || $('email-suggestions').classList.contains('hidden')) return;
+        if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+            event.preventDefault();
+            const step = event.key === 'ArrowDown' ? 1 : -1;
+            suggest.index = (suggest.index + step + rows.length) % rows.length;
+            rows.forEach((r, i) => r.classList.toggle('active', i === suggest.index));
+        } else if (event.key === 'Enter' && suggest.index >= 0) {
+            event.preventDefault();
+            event.stopPropagation();
+            pickEmail(rows[suggest.index].dataset.email);
+        } else if (event.key === 'Escape') {
+            hideEmailSuggestions();
+        }
+    });
+}
+
 async function loginAzauth(withCode) {
     const button = withCode ? $('a2f-submit') : $('az-submit');
     if (!withCode && (!$('az-email').value || !$('az-password').value)) {
@@ -1160,6 +1238,8 @@ async function start() {
     // Mac : boutons de fenêtre natifs (voir window.rs), les nôtres sont masqués.
     if (/Mac/.test(navigator.platform || navigator.userAgent)) document.body.classList.add('mac');
     bindEvents();
+    bindEmailSuggestions();
+    loadEmailSuggestions();
     initFriends({ dialog });
     listen('game', (e) => onGameEvent(e.payload));
     listen('progress', (e) => onProgress(e.payload));

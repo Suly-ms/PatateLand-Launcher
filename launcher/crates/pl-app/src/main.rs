@@ -95,6 +95,8 @@ fn main() {
             commands::add_offline,
             commands::login_azauth,
             commands::login_microsoft,
+            commands::login_emails,
+            commands::forget_login_email,
             commands::select_account,
             commands::remove_account,
             commands::instances,

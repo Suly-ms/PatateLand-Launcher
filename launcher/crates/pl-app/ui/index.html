@@ -198,8 +198,12 @@
                     <div class="login-title">Authentification</div>
                     <div class="login-subtitle">Entrez vos identifiants.</div>
                     <div class="input-group">
-                        <input id="az-email" type="text" class="input-field" placeholder="Email" autocomplete="username">
-                        <input id="az-password" type="password" class="input-field" placeholder="Mot de passe" autocomplete="current-password">
+                        <div class="email-field">
+                            <input id="az-email" type="text" class="input-field" placeholder="Email" autocomplete="off" spellcheck="false">
+                            <!-- Adresses déjà utilisées (remplace la liste de Microsoft Edge) -->
+                            <div id="email-suggestions" class="email-suggestions hidden"></div>
+                        </div>
+                        <input id="az-password" type="password" class="input-field" placeholder="Mot de passe" autocomplete="off">
                     </div>
                     <button id="az-submit" class="login-btn connect"><span>Connexion</span></button>
                     <div class="login-register">

@@ -31,4 +31,7 @@ tauri-plugin-autostart = "2"
 # Notifications Windows avec clic (rouvre le launcher) et identité enregistrée.
 [target.'cfg(windows)'.dependencies]
 tauri-winrt-notification = "0.8"
+# Réglages WebView2 (liste de suggestions de Microsoft Edge désactivée).
+webview2-com = "0.39"
+windows-core = "0.62"
 windows-registry = "0.6"

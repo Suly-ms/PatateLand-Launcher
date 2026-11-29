@@ -1,0 +1,45 @@
+{
+  "stub": "stub-login.js",
+  "steps": [
+    {
+      "nav": "http://127.0.0.1:8799/new/index.html",
+      "wait": 3000
+    },
+    {
+      "eval": "document.getElementById('background').style.backgroundImage='url(img/bg/dark/4.jpg)'; document.querySelectorAll('.panel').forEach((p)=>p.classList.toggle('active', p.id==='panel-login')); ['login-microsoft','login-offline','login-a2f'].forEach((id)=>document.getElementById(id).classList.add('hidden')); document.getElementById('login-azauth').classList.remove('hidden'); document.getElementById('az-email').focus();",
+      "wait": 500
+    },
+    {
+      "shot": "login-1-liste"
+    },
+    {
+      "eval": "const i=document.getElementById('az-email'); i.value='kales'; i.dispatchEvent(new Event('input')); i.dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowDown',bubbles:true}));",
+      "wait": 400
+    },
+    {
+      "shot": "login-2-filtre"
+    },
+    {
+      "eval": "document.getElementById('az-email').dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true})); JSON.stringify([document.getElementById('az-email').value, document.activeElement.id, document.getElementById('email-suggestions').className])",
+      "wait": 400
+    },
+    {
+      "shot": "login-3-choisi"
+    },
+    {
+      "eval": "const i=document.getElementById('az-email'); i.value=''; i.dispatchEvent(new Event('input')); document.querySelectorAll('.email-suggestion-forget')[1].dispatchEvent(new MouseEvent('mousedown',{bubbles:true,cancelable:true}));",
+      "wait": 400
+    },
+    {
+      "eval": "JSON.stringify([...document.querySelectorAll('.email-suggestion')].map((r)=>r.dataset.email))",
+      "save": "apres_oubli"
+    },
+    {
+      "eval": "document.body.classList.add('light'); document.getElementById('background').style.backgroundImage='url(img/bg/light/2.jpg)'",
+      "wait": 500
+    },
+    {
+      "shot": "login-4-clair"
+    }
+  ]
+}

@@ -271,9 +271,60 @@ pub async fn login_azauth(
                 store.select(&id).map_err(anyhow_err)?;
                 store.save().map_err(anyhow_err)?;
             }
+            remember_login_email(&state, email.trim());
             Ok(LoginResult { two_factor: false, accounts: Some(accounts_view(&state).await) })
         }
     }
+}
+
+// ---------- Adresses proposées à la connexion ----------
+//
+// Remplace la liste « Informations enregistrées » de Microsoft Edge (désactivée
+// dans la fenêtre, voir window.rs) par une liste au style du launcher. Seules
+// les adresses ayant réussi une connexion sont gardées (5 au plus), dans le
+// dossier du launcher. Le mot de passe n'est jamais enregistré : le jeton du
+// compte, protégé par Windows, suffit à rester connecté.
+
+const MAX_LOGIN_EMAILS: usize = 5;
+
+fn login_emails_path(state: &AppState) -> std::path::PathBuf {
+    state.data_dir.join("login-emails.json")
+}
+
+fn read_login_emails(state: &AppState) -> Vec<String> {
+    std::fs::read(login_emails_path(state)).ok().and_then(|b| serde_json::from_slice(&b).ok()).unwrap_or_default()
+}
+
+fn write_login_emails(state: &AppState, emails: &[String]) {
+    if let Ok(json) = serde_json::to_vec(emails) {
+        let _ = std::fs::write(login_emails_path(state), json);
+    }
+}
+
+fn remember_login_email(state: &AppState, email: &str) {
+    if email.is_empty() || email.len() > 200 {
+        return;
+    }
+    let mut emails = read_login_emails(state);
+    emails.retain(|e| !e.eq_ignore_ascii_case(email));
+    emails.insert(0, email.to_owned());
+    emails.truncate(MAX_LOGIN_EMAILS);
+    write_login_emails(state, &emails);
+}
+
+/// Adresses proposées sous le champ « Email » (la plus récente d'abord).
+#[tauri::command]
+pub fn login_emails(state: State<'_, AppState>) -> Vec<String> {
+    read_login_emails(&state)
+}
+
+/// Retire une adresse de la liste (petite croix).
+#[tauri::command]
+pub fn forget_login_email(state: State<'_, AppState>, email: String) -> Vec<String> {
+    let mut emails = read_login_emails(&state);
+    emails.retain(|e| !e.eq_ignore_ascii_case(&email));
+    write_login_emails(&state, &emails);
+    emails
 }
 
 /// Connexion Microsoft : fenêtre officielle de Microsoft, puis chaîne Xbox →
