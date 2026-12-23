@@ -512,7 +512,7 @@ pub fn open_instance_folder(app: AppHandle, state: State<'_, AppState>, folder: 
 pub fn open_url(app: AppHandle, url: String) -> CmdResult<()> {
     const ALLOWED: [&str; 9] = [
         "patateland.fr", "discord.gg", "dsc.gg", "discord.com", "youtube.com", "twitch.tv", "github.com",
-        "minestrator.com", "wstr.fr",
+        "minestrator.com", "web-patateland.mschnider.fr",
     ];
     let parsed = reqwest::Url::parse(&url).map_err(err)?;
     let host = parsed.host_str().unwrap_or_default();

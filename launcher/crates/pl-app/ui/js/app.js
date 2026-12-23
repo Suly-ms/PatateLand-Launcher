@@ -45,7 +45,7 @@ const QUOTES = [
     'Patate un jour, patate toujours.',
     'Observe bien. Tout a un sens.',
 ];
-const REVIEW_URL = 'https://patateland.wstr.fr/review';
+const REVIEW_URL = 'https://web-patateland.mschnider.fr/review';
 
 // ---------- Outils ----------
 

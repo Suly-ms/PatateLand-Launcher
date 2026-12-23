@@ -30,7 +30,7 @@ ni listés ni servis.
 | `maintenance` | `true` bloque le launcher pour tous, sauf les pseudos de `maintenance_whitelist` |
 | `maintenance_message` | Texte affiché (`<br>` pour un retour à la ligne) |
 | `maintenance_end` | Fin prévue, ISO 8601 (`"2026-12-01T18:00:00Z"`) ou `null` : compte à rebours, puis rechargement automatique |
-| `online` | Connexion : URL du site AZauth (`"https://patateland.wstr.fr"`), `true` = Microsoft, `false` = hors-ligne |
+| `online` | Connexion : URL du site AZauth (`"https://web-patateland.mschnider.fr"`), `true` = Microsoft, `false` = hors-ligne |
 | `client_id` | Identifiant d'application Microsoft (si `online: true`) |
 | `dataDirectory` | Nom du dossier de jeu |
 | `rss` | Flux RSS à la place de `news.json` (facultatif) |

@@ -13,7 +13,7 @@
     const handlers = {
         bootstrap: () => ({
             version: '0.1.0', remote_ok: false, remote_error: 'hors ligne', cached_at: null, maintenance: null,
-            auth_mode: 'azauth', auth_site: 'https://patateland.wstr.fr', instances: [], selected_instance: null,
+            auth_mode: 'azauth', auth_site: 'https://web-patateland.mschnider.fr', instances: [], selected_instance: null,
             accounts: accounts.accounts, selected_account: 'a1', settings,
             system: { ram_gb: 16, recommended: { min_gb: 2, max_gb: 6 }, max_allowed_gb: 12, low_ram: false, free_gb: 7.4 },
             running: [], autoplay: false,

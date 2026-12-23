@@ -163,8 +163,8 @@ mod tests {
 
     #[test]
     fn token_only_goes_to_https_sites() {
-        assert_eq!(api_base("https://patateland.wstr.fr/").unwrap(), "https://patateland.wstr.fr/api/friends");
-        assert!(api_base("http://patateland.wstr.fr").is_err());
+        assert_eq!(api_base("https://web-patateland.mschnider.fr/").unwrap(), "https://web-patateland.mschnider.fr/api/friends");
+        assert!(api_base("http://web-patateland.mschnider.fr").is_err());
     }
 
     #[test]
