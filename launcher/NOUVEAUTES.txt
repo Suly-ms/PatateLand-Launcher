@@ -1,5 +1,2 @@
-Nouveau launcher PatateLand : plus léger et plus rapide
-Mises à jour automatiques et sécurisées
-Écran de lancement avec les étapes et la progression
-Système d'amis et chat
-Disponible sur Windows, Mac et Linux
+La progression du lancement s'affiche à la place des boutons JOUER, sans cacher le reste de l'accueil
+JOUER est de nouveau disponible tout de suite après un échec de lancement

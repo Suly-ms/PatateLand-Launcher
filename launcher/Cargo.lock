@@ -3573,7 +3573,7 @@ checksum = "f6b464fbc74e149a392436b17d523f769e057cb6877f6a5c4618bc6f11800548"
 
 [[package]]
 name = "pl-app"
-version = "2.0.0"
+version = "2.0.1"
 dependencies = [
  "anyhow",
  "pl-engine",
@@ -3598,7 +3598,7 @@ dependencies = [
 
 [[package]]
 name = "pl-cli"
-version = "2.0.0"
+version = "2.0.1"
 dependencies = [
  "anyhow",
  "base64 0.22.1",
@@ -3618,7 +3618,7 @@ dependencies = [
 
 [[package]]
 name = "pl-engine"
-version = "2.0.0"
+version = "2.0.1"
 dependencies = [
  "ammonia",
  "anyhow",
@@ -3646,7 +3646,7 @@ dependencies = [
 
 [[package]]
 name = "pl-setup"
-version = "2.0.0"
+version = "2.0.1"
 dependencies = [
  "anyhow",
  "mslnk",

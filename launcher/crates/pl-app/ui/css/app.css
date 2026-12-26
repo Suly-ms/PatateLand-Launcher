@@ -315,45 +315,36 @@ main { flex: 1; min-height: 0; position: relative; }
 .instance-btn:hover { background: linear-gradient(90deg, var(--instance-end), var(--instance-start)); }
 .play-btn:disabled { filter: grayscale(0.7); cursor: wait; transform: none; }
 
-.progress { width: 340px; }
-.progress-text { display: flex; justify-content: space-between; font-size: 0.8rem; margin-bottom: 6px; gap: 10px; }
-.progress-text span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.progress-track { height: 8px; border-radius: 6px; background: rgba(0, 0, 0, 0.35); overflow: hidden; }
-.progress-fill { height: 100%; width: 0%; border-radius: 6px; background: var(--accent); box-shadow: 0 0 10px var(--accent); transition: width 0.25s linear; }
-.progress-fill.indeterminate { width: 30%; animation: slide 1.2s ease-in-out infinite; }
-@keyframes slide { from { transform: translateX(-100%); } to { transform: translateX(340%); } }
-
-/* ----- Écran de lancement (au-dessus de la barre du bas) -----
-   Carte vitrée aux couleurs PatateLand : quatre étapes avec leur barre, le
-   pourcentage de l'étape en cours, puis ce que fait le launcher. Apparition
-   par glissement, sans fondu (un fondu couperait le flou). */
+/* ----- Écran de lancement (à la place des boutons JOUER / instance) -----
+   Quatre étapes avec leur barre, le pourcentage de l'étape en cours, puis ce
+   que fait le launcher. Même hauteur que les boutons : la barre du bas ne
+   bouge pas quand l'un remplace l'autre. */
 .launch-card {
-    position: absolute;
-    left: 50%;
-    bottom: 140px;
-    z-index: 5;
-    width: min(680px, calc(100% - 64px));
-    padding: 14px 18px 12px;
-    border-radius: var(--radius);
-    /* Plus opaque que les autres cartes : elle passe au-dessus de l'encart
-       MineStrator, qui ne doit pas gêner la lecture. */
-    background: var(--panel-strong);
-    border: 1px solid var(--border-color);
-    backdrop-filter: blur(var(--blur-strength));
-    box-shadow: 0 10px 25px var(--shadow);
-    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    /* Laisse la place du compte (à gauche) et des liens (à droite). */
+    width: clamp(340px, calc(90vw - 520px), 580px);
+    height: 50px;
+    container-type: inline-size;
     animation: launch-in 0.35s ease;
 }
-@keyframes launch-in { from { transform: translate(-50%, 12px); } to { transform: translate(-50%, 0); } }
-.launch-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
-.launch-step-head { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; font-size: 0.8rem; font-weight: 600; color: var(--muted); margin-bottom: 6px; }
-.launch-step-head b { color: var(--accent); font-size: 0.75rem; }
+.launch-card:not(.hidden) + .play-buttons { display: none; }
+@keyframes launch-in { from { transform: translateY(8px); } to { transform: translateY(0); } }
+.launch-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.launch-step-head { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; height: 14px; line-height: 14px; font-size: 0.72rem; font-weight: 600; color: var(--muted); margin-bottom: 4px; white-space: nowrap; }
+.launch-step-head b { color: var(--accent); }
+/* Fenêtre étroite : les noms d'étapes ne tiennent plus, le message suffit. */
+@container (max-width: 540px) {
+    .launch-step-head { justify-content: flex-end; }
+    .launch-step-head span { display: none; }
+}
 .launch-step.active .launch-step-head, .launch-step.done .launch-step-head { color: var(--text); }
 .launch-step-bar { height: 5px; border-radius: 4px; background: rgba(255, 255, 255, 0.12); overflow: hidden; }
 body.light .launch-step-bar { background: rgba(0, 0, 0, 0.1); }
 .launch-step-bar span { display: block; height: 100%; width: 0%; border-radius: 4px; background: linear-gradient(90deg, var(--accent), #ff9a4d); transition: width 0.25s linear; }
 .launch-step.active .launch-step-bar span { box-shadow: 0 0 8px var(--accent); }
-.launch-status { display: flex; align-items: center; gap: 10px; margin-top: 12px; font-size: 0.9rem; }
+.launch-status { display: flex; align-items: center; gap: 10px; height: 20px; line-height: 20px; font-size: 0.85rem; }
 #launch-message { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .launch-detail { color: var(--muted); font-size: 0.8rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .launch-spinner {
@@ -368,9 +359,7 @@ body.light .launch-step-bar { background: rgba(0, 0, 0, 0.1); }
 @keyframes launch-spin { to { transform: rotate(360deg); } }
 .launch-icon { flex: none; width: 18px; height: 18px; border-radius: 50%; display: grid; place-items: center; font-size: 0.7rem; font-weight: 700; color: #fff; }
 .launch-icon.ok { background: var(--online); }
-.launch-icon.error { background: var(--offline); }
 .instance-btn:disabled { filter: grayscale(0.6); cursor: wait; transform: none; }
-body.lite .launch-card { backdrop-filter: none; background: var(--panel-strong); }
 
 .bar-right { justify-self: end; display: flex; align-items: center; gap: 14px; }
 .socials { display: flex; gap: 4px; padding: 6px 8px; border-radius: 12px; background: rgba(255, 255, 255, 0.05); border: 1px solid var(--border); }

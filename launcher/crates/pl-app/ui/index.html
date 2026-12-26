@@ -121,21 +121,6 @@
                 <span id="review-close" class="review-banner-close">✕</span>
             </div>
 
-            <!-- Écran de lancement : étapes, progression et ce que fait le launcher. -->
-            <div id="launch-card" class="launch-card hidden" aria-live="polite">
-                <div class="launch-steps">
-                    <div class="launch-step"><div class="launch-step-head"><span>Préparation</span><b></b></div><div class="launch-step-bar"><span></span></div></div>
-                    <div class="launch-step"><div class="launch-step-head"><span>Vérification</span><b></b></div><div class="launch-step-bar"><span></span></div></div>
-                    <div class="launch-step"><div class="launch-step-head"><span>Téléchargement</span><b></b></div><div class="launch-step-bar"><span></span></div></div>
-                    <div class="launch-step"><div class="launch-step-head"><span>Lancement</span><b></b></div><div class="launch-step-bar"><span></span></div></div>
-                </div>
-                <div class="launch-status">
-                    <span id="launch-icon" class="launch-spinner"></span>
-                    <span id="launch-message">Préparation du lancement…</span>
-                    <span id="launch-detail" class="launch-detail"></span>
-                </div>
-            </div>
-
             <div id="bar" class="bar">
                 <button id="player" class="player" title="Comptes">
                     <img id="player-head" alt="" draggable="false">
@@ -144,16 +129,24 @@
 
                 <div class="play-zone">
                     <div id="play-title" class="play-title">Choisissez votre instance</div>
+                    <!-- Écran de lancement : étapes, progression et ce que fait le launcher.
+                         Prend la place des boutons tant qu'il est affiché (voir app.css). -->
+                    <div id="launch-card" class="launch-card hidden" aria-live="polite">
+                        <div class="launch-steps">
+                            <div class="launch-step"><div class="launch-step-head"><span>Préparation</span><b></b></div><div class="launch-step-bar"><span></span></div></div>
+                            <div class="launch-step"><div class="launch-step-head"><span>Vérification</span><b></b></div><div class="launch-step-bar"><span></span></div></div>
+                            <div class="launch-step"><div class="launch-step-head"><span>Téléchargement</span><b></b></div><div class="launch-step-bar"><span></span></div></div>
+                            <div class="launch-step"><div class="launch-step-head"><span>Lancement</span><b></b></div><div class="launch-step-bar"><span></span></div></div>
+                        </div>
+                        <div class="launch-status">
+                            <span id="launch-icon" class="launch-spinner"></span>
+                            <span id="launch-message">Préparation du lancement…</span>
+                            <span id="launch-detail" class="launch-detail"></span>
+                        </div>
+                    </div>
                     <div id="play-buttons" class="play-buttons">
                         <button id="play" class="play-btn">Jouer</button>
                         <button id="instance-btn" class="instance-btn">…</button>
-                    </div>
-                    <div id="progress" class="progress hidden">
-                        <div class="progress-text">
-                            <span id="progress-label">Préparation…</span>
-                            <span id="progress-value"></span>
-                        </div>
-                        <div class="progress-track"><div id="progress-fill" class="progress-fill"></div></div>
                     </div>
                 </div>
 

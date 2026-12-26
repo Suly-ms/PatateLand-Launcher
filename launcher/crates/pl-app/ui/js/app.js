@@ -891,14 +891,14 @@ function setLaunch(step, pct, message, detail = '') {
     renderLaunch();
 }
 
-/// État final de la carte : succès (vert) ou erreur (rouge).
-function endLaunch(kind, message) {
-    $('launch-icon').className = kind === 'ok' ? 'launch-icon ok' : 'launch-icon error';
-    $('launch-icon').textContent = kind === 'ok' ? '✓' : '✕';
+/// Lancement réussi : coche verte, puis les boutons reviennent.
+function endLaunch(message) {
+    $('launch-icon').className = 'launch-icon ok';
+    $('launch-icon').textContent = '✓';
     $('launch-message').textContent = message;
     $('launch-detail').textContent = '';
     clearTimeout(launch.hideTimer);
-    launch.hideTimer = setTimeout(() => $('launch-card').classList.add('hidden'), kind === 'ok' ? 2500 : 5000);
+    launch.hideTimer = setTimeout(() => $('launch-card').classList.add('hidden'), 2500);
 }
 
 function showLaunchCard() {
@@ -908,8 +908,6 @@ function showLaunchCard() {
     $('launch-icon').textContent = '';
     setLaunch(STEPS.PREPARE, 5, 'Préparation du lancement…');
     $('launch-card').classList.remove('hidden');
-    // Le bandeau d'avis passerait sous la carte.
-    $('review').classList.add('hidden');
 }
 
 /// `running` : fenêtre rouverte pendant une partie (pas d'écran de lancement).
@@ -919,7 +917,6 @@ function setBusy(busy, { running = false } = {}) {
     $('instance-btn').disabled = busy;
     $('play-title').textContent = busy ? (running ? 'En jeu' : 'Lancement en cours') : 'Choisissez votre instance';
     if (busy && !running) showLaunchCard();
-    if (!busy) renderReview();
 }
 
 async function play() {
@@ -961,7 +958,7 @@ function onGameEvent(event) {
             break;
         case 'menu_reached':
             setLaunch(STEPS.LAUNCH, 100, 'Bon jeu !');
-            endLaunch('ok', 'Bon jeu !');
+            endLaunch('Bon jeu !');
             $('play-title').textContent = 'En jeu';
             break;
         case 'exited':
@@ -1014,12 +1011,9 @@ function onGameFinished({ instance, error }) {
         return;
     }
     setBusy(false);
-    if (error) {
-        endLaunch('error', 'Le lancement a échoué.');
-        dialog('Erreur', [error]);
-    } else if (!$('launch-card').classList.contains('hidden') && $('launch-icon').className === 'launch-spinner') {
-        $('launch-card').classList.add('hidden');
-    }
+    // La carte cache JOUER : la retirer tout de suite pour pouvoir relancer.
+    $('launch-card').classList.add('hidden');
+    if (error) dialog('Erreur', [error]);
 }
 
 // ---------- Événements ----------
